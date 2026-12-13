@@ -60,6 +60,8 @@ textarea{min-height:80px;resize:vertical}
 .profile .pills span{background:rgba(255,255,255,.18);border-radius:99px;padding:3px 10px;font-size:13px}
 .tip{background:#FFF6E0;border:1px solid #F0DDAE;border-radius:14px;padding:12px 14px;margin-top:12px;font-size:14.5px}
 .tip b{color:var(--warm)}
+.opt{font-size:12.5px;color:var(--muted);background:#F3EFE7;border-radius:10px;padding:6px 10px;margin:6px 0 0}
+.other{margin-top:10px}
 pre{white-space:pre-wrap;font:inherit;font-size:13px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;max-height:280px;overflow:auto;margin:10px 0}
 .foot{font-size:12px;color:var(--muted);text-align:center;margin-top:18px}
 .ok{color:#1C6B3A;font-weight:800;font-size:13.5px;min-height:20px;text-align:center}
@@ -106,6 +108,12 @@ function mcCard(items) {
   items.forEach(([k, q, opts, multi]) => {
     const c = $(`<div class="card" data-k="${k}"><p class="q">${esc(q)}</p></div>`);
     c.appendChild(chips(opts, multi ? (st.ans[k] || []) : st.ans[k], o => pick(k, o, multi)));
+    if (k === "recharge") {
+      const inp = $(`<input type="text" class="other" placeholder="سایر… (اگر چیز دیگری حالت را خوب می‌کند، بنویس)">`);
+      inp.value = st.ans.rechargeOther || "";
+      inp.oninput = () => { st.ans.rechargeOther = inp.value; save(); };
+      c.appendChild(inp);
+    }
     frag.appendChild(c);
   });
   return frag;
@@ -158,7 +166,7 @@ function stepSubjects() {
 }
 function stepHabits() {
   app.innerHTML = "";
-  app.appendChild($(`<div><h2>⚙️ عادت‌های درس‌خواندن</h2><p class="sub">برای هر جمله بگو چقدر دربارهٔ تو درست است.</p></div>`));
+  app.appendChild($(`<div><h2>⚙️ عادت‌های درس‌خواندن</h2><p class="sub">برای هر جمله بگو چقدر دربارهٔ تو درست است.</p><p class="opt">همهٔ سؤال‌های این بخش اختیاری است؛ اگر جوابی نداری، رد شو. برای برداشتن انتخاب، دوباره رویش بزن.</p></div>`));
   const c = $(`<div class="card likert"></div>`);
   S.habits.forEach(([k, s], i) => {
     const r = $(`<div class="row" data-k="${k}"><div class="s"><b>${(i + 1).toLocaleString("fa-IR")}.</b> ${esc(s)}</div></div>`);
@@ -170,12 +178,12 @@ function stepHabits() {
 }
 function stepMood() {
   app.innerHTML = "";
-  app.appendChild($(`<div><h2>🔋 حال و انرژی</h2><p class="sub">برنامهٔ خوب با حال تو جور می‌شود، نه برعکس.</p></div>`));
+  app.appendChild($(`<div><h2>🔋 حال و انرژی</h2><p class="sub">برنامهٔ خوب با حال تو جور می‌شود، نه برعکس.</p><p class="opt">همهٔ سؤال‌های این بخش اختیاری است؛ اگر جوابی نداری، رد شو. برای برداشتن انتخاب، دوباره رویش بزن.</p></div>`));
   app.appendChild(mcCard(S.mood));
 }
 function stepMe() {
   app.innerHTML = "";
-  app.appendChild($(`<div><h2>😎 تو و مشاورت</h2><p class="sub">این بخش برای این است که مشاورت تو را بهتر بشناسد.</p></div>`));
+  app.appendChild($(`<div><h2>😎 تو و مشاورت</h2><p class="sub">این بخش برای این است که مشاورت تو را بهتر بشناسد.</p><p class="opt">همهٔ سؤال‌های این بخش اختیاری است؛ اگر جوابی نداری، رد شو. برای برداشتن انتخاب، دوباره رویش بزن.</p></div>`));
   const [tk, tq, topts] = S.me[0];
   const c = $(`<div class="card" data-k="${tk}"><p class="q">${esc(tq)}</p><div class="tiles"></div></div>`);
   topts.forEach(o => {
@@ -201,7 +209,7 @@ function stepMe() {
 function today() { try { return new Intl.DateTimeFormat("fa-IR-u-ca-persian", {year: "numeric", month: "2-digit", day: "2-digit"}).format(new Date()); } catch (e) { return ""; } }
 function summary() {
   const L = []; const a = st.ans; const sh = S.short; const g = (k) => a[k] === undefined || (Array.isArray(a[k]) && !a[k].length) ? "—" : (Array.isArray(a[k]) ? a[k].join("، ") : a[k]);
-  L.push("📋 فرم خودارزیابی · نسخهٔ ۲");
+  L.push("📋 فرم خودارزیابی · نسخهٔ ۳");
   L.push(`نام: ${st.name.trim() || "—"}`);
   L.push(`رشته: ${S.trackName[st.track] || "—"}`);
   L.push(`تاریخ: ${today()}`);
@@ -211,7 +219,12 @@ function summary() {
   S.habits.forEach(([k]) => L.push(`${sh[k]}: ${g(k)}`));
   S.mcHabits.forEach(([k]) => L.push(`${sh[k]}: ${g(k)}`));
   L.push("— حال و انرژی");
-  S.mood.forEach(([k]) => L.push(`${sh[k]}: ${g(k)}`));
+  S.mood.forEach(([k]) => {
+    if (k !== "recharge") { L.push(`${sh[k]}: ${g(k)}`); return; }
+    const parts = (a.recharge || []).slice(); const o = (a.rechargeOther || "").trim();
+    if (o) parts.push(`سایر: ${o}`);
+    L.push(`${sh[k]}: ${parts.length ? parts.join("، ") : "—"}`);
+  });
   L.push("— تو و مشاورت");
   S.me.forEach(([k]) => L.push(`${sh[k]}: ${g(k)}`));
   S.blanks.forEach(([k]) => L.push(`${sh[k]}: ${g(k)}`));
@@ -219,29 +232,16 @@ function summary() {
   L.push("#فرم_خودارزیابی_یازدهم");
   return L.join("\n");
 }
-function weakest() {
-  const val = (m) => m ? S.mastery.indexOf(m) + 1 : 9;
-  return S.order[st.track].map(k => [k, val((st.subj[k] || {}).m)]).filter(x => x[1] < 9).sort((x, y) => x[1] - y[1]).slice(0, 3).map(x => S.subjects[x[0]].label);
-}
-function tipFor() {
-  const a = st.ans;
-  if (a.focus === "۱۵" || a.focus === "۳۰") return "بلوک‌های مطالعه‌ات را ۲۵ دقیقه‌ای کن و بین‌شان ۵ دقیقه بلند شو و راه برو. کم‌کم طولش را زیاد می‌کنیم.";
-  if (a.screen === "۲ تا ۴" || a.screen === "بیشتر از ۴" || a.phone === "هرگز" || a.phone === "کم") return "موقع درس، گوشی را بیرون اتاق بگذار. همین یک کار، تمرکزت را چند برابر می‌کند.";
-  if (a.sleep === "کمتر از ۶" || a.bedtime === "بعد از ۱") return "این هفته زودتر بخواب؛ مغز خسته چیزی را که خوانده‌ای نگه نمی‌دارد.";
-  if (a.selftest === "هرگز" || a.selftest === "کم") return "بعد از هر بلوک، ۳ دقیقه کتاب را ببند و هر چه یادت مانده را بنویس.";
-  if (a.errors === "هرگز" || a.errors === "کم") return "از امروز یک دفتر اشتباهات راه بینداز؛ هر سؤال غلط یک خط.";
-  return "مسیرت خوب است؛ همین را ادامه بده. مشاورت برنامه‌ات را مخصوص خودت می‌کند.";
-}
 function stepResult() {
   app.innerHTML = "";
-  const t = st.ans.type || "✨ ناشناخته";
+  const t = st.ans.type || "✨";
   const [e, ...rest] = t.split(" ");
-  const w = weakest();
-  const p = $(`<div class="profile"><div class="e">${e}</div><h3>${esc(st.name.trim() || "تو")}، ${esc(rest.join(" "))}</h3><div style="font-size:14px;opacity:.9">${esc(S.trackName[st.track] || "")}</div><div class="pills"></div></div>`);
+  const who = esc(st.name.trim() || "تو") + (rest.length ? "، " + esc(rest.join(" ")) : "");
+  const p = $(`<div class="profile"><div class="e">${e}</div><h3>${who}</h3><div style="font-size:14px;opacity:.9">${esc(S.trackName[st.track] || "")}</div><div class="pills"></div></div>`);
   [["سوپرقدرت", st.ans.power], ["باتری", st.ans.battery], ["انگیزه", st.ans.motivation], ["غول مرحلهٔ آخر", st.ans.boss]].forEach(([l, v]) => { if (v) p.querySelector(".pills").appendChild($(`<span>${esc(l)}: ${esc(v)}</span>`)); });
   app.appendChild($(`<h2>🎉 تمام شد!</h2>`));
   app.appendChild(p);
-  app.appendChild($(`<div class="tip"><b>قدم اول تو:</b> ${esc(tipFor())}${w.length ? `<br><b>اول سراغ این‌ها برو:</b> ${esc(w.join("، "))}` : ""}</div>`));
+  app.appendChild($(`<div class="tip">مشاورت جواب‌هایت را می‌خواند و برنامهٔ مخصوص خودت را برایت می‌فرستد.</div>`));
   const c = $(`<div class="card"><p class="q">حالا نتیجه را برای مشاورت بفرست</p><p class="hint">${framed ? "دکمهٔ «کپی متن» را بزن و متن را در پیوی مشاورت در تلگرام یا بله بچسبان." : "دکمهٔ «ارسال» را بزن و تلگرام یا بله را انتخاب کن. اگر کار نکرد، «کپی متن» را بزن و در چت مشاورت بچسبان."}</p><div class="chips"></div><div class="ok" id="ok"></div><pre id="txt"></pre></div>`);
   const text = summary();
   c.querySelector("#txt").textContent = text;
@@ -283,9 +283,6 @@ function missing() {
   if (st.step === 0) return !st.name.trim() ? "اول اسمت را بنویس 🙂" : (!st.track ? "رشته‌ات را انتخاب کن" : "");
   let keys = [];
   if (st.step === 1) keys = S.order[st.track].filter(k => !(st.subj[k] && st.subj[k].m && st.subj[k].p)).map(k => "s-" + k);
-  if (st.step === 2) keys = S.habits.map(x => x[0]).concat(S.mcHabits.map(x => x[0])).filter(k => !st.ans[k]);
-  if (st.step === 3) keys = S.mood.filter(x => !x[3]).map(x => x[0]).filter(k => !st.ans[k]);
-  if (st.step === 4) keys = S.me.map(x => x[0]).filter(k => !st.ans[k]);
   document.querySelectorAll(".miss").forEach(el => el.classList.remove("miss"));
   keys.forEach(k => { const el = document.querySelector(`[data-k="${k}"]`); if (el) el.classList.add("miss"); });
   if (keys.length) { const el = document.querySelector(`[data-k="${keys[0]}"]`); if (el) el.scrollIntoView({behavior: "smooth", block: "center"}); return `${keys.length.toLocaleString("fa-IR")} مورد هنوز جواب ندارد`; }
