@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>پیگیری امتحان‌ها · یازدهم</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#1B2238;--muted:#4A5168;--paper:#FAF7F2;--line:#E4DDD1;--acc:#3A45B0;--accSoft:#E7E9FA;--accDeep:#262F86;--warm:#8A5A00}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.6}
+.wrap{max-width:560px;margin:0 auto;padding:14px 14px 110px}
+.top{position:sticky;top:0;z-index:5;background:var(--paper);padding:10px 14px 8px;max-width:560px;margin:0 auto}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--acc);border-radius:99px;transition:width .3s}
+.steps{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:6px}
+.steps b{color:var(--accDeep)}
+h1{font-size:26px;line-height:1.35;margin:6px 0 4px;font-weight:900}
+h2{font-size:20px;margin:4px 0 2px;font-weight:900;color:var(--accDeep)}
+.sub{color:var(--muted);font-size:14px;margin:0 0 12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0}
+.q{font-weight:800;font-size:15px;margin:0 0 8px}
+.hint{font-size:12.5px;color:var(--muted);margin:-4px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer;min-height:40px}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+.chip.sq{border-radius:10px}
+.num .chip{min-width:44px;text-align:center;padding:7px 0}
+.subj{display:inline-block;font-weight:900;font-size:16px;padding:2px 12px;border-radius:99px;background:var(--accSoft);color:var(--accDeep);margin-bottom:8px}
+.lbl{font-size:13px;font-weight:800;color:var(--muted);margin:10px 0 6px}
+.ent{padding:6px 0 8px;border-bottom:1px dotted var(--line)}
+.ent:last-child{border-bottom:0}
+.et{font-size:13px;font-weight:800;color:var(--muted);margin-bottom:5px}
+input[type=text],textarea{width:100%;font:inherit;font-size:16px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;color:var(--ink)}
+textarea{min-height:80px;resize:vertical}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.big button{font:inherit;font-weight:900;font-size:17px;padding:18px 8px;border-radius:16px;border:2px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.big button.on{border-color:var(--acc);background:var(--accSoft);color:var(--accDeep)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.tile{font:inherit;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:10px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--ink)}
+.tile .e{font-size:32px;line-height:1.2}
+.tile span{font-size:12.5px;font-weight:700;text-align:center;line-height:1.4}
+.tile.on{border-color:var(--acc);background:var(--accSoft)}
+.likert .row{padding:10px 0;border-bottom:1px solid var(--line)}
+.likert .row:last-child{border-bottom:0}
+.likert .s{font-size:14.5px;margin-bottom:6px}
+.likert .chip{padding:6px 10px;font-size:13px;min-height:36px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:linear-gradient(transparent,var(--paper) 30%);padding:18px 14px 14px}
+.nav .in{max-width:560px;margin:0 auto;display:flex;gap:10px}
+.btn{flex:1;font:inherit;font-weight:900;font-size:16px;border-radius:14px;padding:13px;border:0;cursor:pointer}
+.btn.pri{background:var(--acc);color:#fff}
+.btn.sec{background:#fff;color:var(--ink);border:1.5px solid var(--line);flex:0 0 34%}
+.warn{color:#9B1C3A;font-size:13px;font-weight:700;min-height:20px;margin-top:6px}
+.miss{outline:2px dashed #E3A0AE;outline-offset:4px;border-radius:12px}
+.profile{background:var(--acc);color:#fff;border-radius:20px;padding:18px;text-align:center}
+.profile .e{font-size:56px;line-height:1.1}
+.profile h3{margin:4px 0 2px;font-size:22px}
+.profile .pills{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:10px}
+.profile .pills span{background:rgba(255,255,255,.18);border-radius:99px;padding:3px 10px;font-size:13px}
+.tip{background:#FFF6E0;border:1px solid #F0DDAE;border-radius:14px;padding:12px 14px;margin-top:12px;font-size:14.5px}
+.tip b{color:var(--warm)}
+.opt{font-size:12.5px;color:var(--muted);background:#F3EFE7;border-radius:10px;padding:6px 10px;margin:6px 0 0}
+.other{margin-top:10px}
+pre{white-space:pre-wrap;font:inherit;font-size:13px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;max-height:280px;overflow:auto;margin:10px 0}
+.foot{font-size:12px;color:var(--muted);text-align:center;margin-top:18px}
+.ok{color:#1C6B3A;font-weight:800;font-size:13.5px;min-height:20px;text-align:center}
+
+.exam{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}
+.exam .d{font-size:12.5px;font-weight:800;color:var(--muted)}
+.hello{background:var(--accSoft);border-radius:16px;padding:12px 14px;margin:10px 0;font-size:14.5px}
+.hello b{color:var(--accDeep)}
+</style>
+</head>
+<body>
+<div class="top"><div class="bar"><i id="bar"></i></div><div class="steps" id="steps"></div></div>
+<div class="wrap" id="app"></div>
+<div class="nav"><div class="in"><button class="btn sec" id="back">قبلی</button><button class="btn pri" id="next">بعدی</button></div></div>
+<script>
+const C = {"topics": {"hendese": {"label": "هندسه", "entries": [["ف۱ · د۱ مفاهیم اولیه و زاویه‌ها در دایره", ["وتر و کمان", "زاویهٔ مرکزی و محاطی", "زاویهٔ ظلی", "زاویهٔ داخلی و خارجی"]], ["ف۱ · د۲ رابطه‌های طولی در دایره", ["وترهای متقاطع", "مماس و قاطع", "مماس مشترک"]], ["ف۱ · د۳ چندضلعی‌های محاطی و محیطی", ["چهارضلعی محاطی", "چندضلعی محیطی", "دایرهٔ محاطی مثلث"]], ["ف۲ · د۱ تبدیل‌های هندسی (تا سر تجانس)", ["بازتاب", "انتقال", "دوران"]]]}, "zist": {"label": "زیست", "entries": [["ف۱ تنظیم عصبی", ["گ۱ یاخته‌های بافت عصبی", "گ۲ ساختار دستگاه عصبی"]], ["ف۲ حواس", ["گ۱ گیرنده‌های حسی", "گ۲ حواس ویژه", "گ۳ گیرنده‌های حسی جانوران"]], ["ف۳ دستگاه حرکتی", ["گ۱ استخوان‌ها و اسکلت", "گ۲ ماهیچه و حرکت"]], ["ف۴ تنظیم شیمیایی", ["گ۱ ارتباط شیمیایی", "گ۲ غده‌های درون‌ریز"]], ["ف۵ ایمنی", ["گ۱ نخستین خط دفاعی"]], ["همهٔ فصل‌ها", ["شکل‌های کتاب", "جدول‌ها و مقایسه‌ها"]]]}, "dini": {"label": "دینی", "entries": [["د۱ هدایت الهی", []], ["د۲ تداوم هدایت", []], ["د۳ معجزهٔ جاویدان", []], ["د۴ مسئولیت‌های پیامبر", []], ["د۵ امامت، تداوم رسالت", []], ["د۶ پیشوایان اسوه", []], ["آیات و ترجمه", []]]}, "shimi": {"label": "شیمی", "entries": [["ف۱ قدر هدایای زمینی را بدانیم", ["جدول دوره‌ای و روند خواص", "فلزهای واسطه و استخراج", "درصد خلوص و بازده", "هیدروکربن‌ها و نفت"]], ["ف۲ در پی غذای سالم (تا آنتالپی)", ["دما، گرما و ظرفیت گرمایی", "گرماده و گرماگیر"]]]}}, "exams": {"R": [["شنبه ۵ دی", "hendese"], ["دوشنبه ۷ دی", "dini"], ["چهارشنبه ۹ دی", "shimi"]], "T": [["شنبه ۵ دی", "zist"], ["دوشنبه ۷ دی", "dini"], ["چهارشنبه ۹ دی", "shimi"]]}, "trackName": {"R": "یازدهم ریاضی", "T": "یازدهم تجربی"}, "ready": ["۱", "۲", "۳", "۴", "۵"], "readyHint": "۱ = هنوز شروع نکرده‌ام · ۵ = آماده‌ام", "read": ["هیچ", "کم", "نصف", "بیشتر", "همه"], "week": [["online", "سه امتحان آنلاین (زمین‌شناسی، محیط زیست، تاریخ) چطور بود؟", ["خوب", "متوسط", "بد", "نداده‌ام"], false], ["plan", "از برنامهٔ ۲۵ آذر تا ۵ دی، تا امروز چقدرش را انجام داده‌ای؟", ["تقریباً کامل", "بیشتر از نصف", "کمتر از نصف", "تقریباً هیچ", "برنامه به دستم نرسید"], false], ["block", "چه چیزی بیشتر جلوی اجرای برنامه را گرفت؟ (هر چند تا)", ["خستگی", "وقت کم", "کلاس یا مشغله", "گوشی", "سخت بودن درس", "برنامه سنگین بود", "بی‌انگیزگی", "مانعی نبود"], true], ["report", "گزارش شبانه را در اپ گزارش مطالعه می‌فرستی؟", ["هر شب", "گاهی", "نه"], false], ["hours", "این چند روز، واقعاً روزی چند ساعت خوانده‌ای؟", ["کمتر از ۲", "۲ تا ۴", "۴ تا ۶", "۶ تا ۸", "بیشتر از ۸"], false]], "gaj": [["gajBook", "کتاب گاج شیمی را داری؟", ["بله", "نه"], false], ["gajList", "از چک‌لیست سؤال‌های منتخب گاج (۱۱۳ سؤال) چقدر حل کرده‌ای؟", ["چک‌لیست به دستم نرسیده", "شروع نکرده‌ام", "کمتر از نصف", "بیشتر از نصف", "تمامش"], false]], "time": [["can", "از ۱ تا ۹ دی، روزی چند ساعت می‌توانی درس بخوانی؟", ["۳", "۴", "۵", "۶", "۷", "۸ یا بیشتر"], false], ["bed", "این شب‌ها معمولاً کی می‌خوابی؟", ["قبل از ۱۱", "۱۱ تا ۱۲", "۱۲ تا ۱", "بعد از ۱"], false], ["mood", "حال و انگیزه‌ات این روزها؟", ["🪫 خاموش", "کم", "معمولی", "خوب", "🔥 عالی"], false], ["stress", "استرس امتحان‌ها چقدر است؟", ["😌 هیچ", "🙂 کم", "😐 متوسط", "😟 زیاد", "😰 خیلی زیاد"], false], ["want", "برنامهٔ تازه‌ات چطور باشد؟", ["مثل قبل", "سبک‌تر", "سنگین‌تر", "فقط ترتیب درس‌ها عوض شود"], false]], "help": [["help", "برای این امتحان‌ها کجا کمک می‌خواهی؟ (هر چند تا)", ["رفع اشکال درسی", "نظم و برنامه", "تمرکز", "استرس", "انگیزه", "فعلاً هیچ"], true], ["call", "دوست داری مشاورت تلفنی هم با تو صحبت کند؟", ["آره", "لازم نیست"], false]], "short": {"online": "امتحان‌های آنلاین", "plan": "اجرای برنامهٔ ۲۵ آذر تا ۵ دی", "block": "مانع‌ها", "report": "گزارش شبانه در اپ", "hours": "مطالعهٔ روزانهٔ این چند روز (ساعت)", "gajBook": "کتاب گاج شیمی", "gajList": "چک‌لیست گاج", "can": "وقت ممکن ۱ تا ۹ دی (ساعت در روز)", "bed": "ساعت خواب", "mood": "حال و انگیزه", "stress": "استرس", "want": "برنامهٔ تازه", "help": "کمک لازم", "call": "تماس تلفنی", "busy": "محدودیت‌ها تا ۹ دی", "note": "پیام برای مشاور"}, "sign": "خلیلی - مشاور گروه ریاضی و تجربی پایه یازدهم"};
+
+const STEP_NAMES = ["شروع", "این هفته", "سه امتحان بعدی", "وقت و حال", "حرف آخر", "نتیجه"];
+const KEY = "kh-peygiri-1";
+function blank() { return {step: 0, name: "", track: "", code: "", ex: {}, ans: {}, busy: "", note: ""}; }
+let st = blank();
+try { const d = JSON.parse(localStorage.getItem(KEY) || "null"); if (d && typeof d === "object") st = Object.assign(st, d); } catch (e) {}
+(function fromLink() {
+  const m = /^#([rt])(?:-([a-z0-9]{4,12}))?$/i.exec(location.hash || "");
+  if (!m) return;
+  const tr = m[1].toUpperCase(), code = (m[2] || "").toLowerCase();
+  if (st.code && code && st.code !== code) { const n = blank(); st = n; }
+  st.track = tr; if (code) st.code = code;
+})();
+function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+const $ = (h) => { const t = document.createElement("template"); t.innerHTML = h.trim(); return t.content.firstChild; };
+const esc = (s) => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const app = document.getElementById("app");
+const framed = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
+const fa = (n) => Number(n).toLocaleString("fa-IR");
+
+function setTrack() {
+  const r = document.documentElement.style;
+  if (st.track === "T") { r.setProperty("--acc", "#0B6E63"); r.setProperty("--accSoft", "#DDF1EE"); r.setProperty("--accDeep", "#08544B"); }
+  else { r.setProperty("--acc", "#3A45B0"); r.setProperty("--accSoft", "#E7E9FA"); r.setProperty("--accDeep", "#262F86"); }
+}
+function chips(opts, val, onPick, cls = "") {
+  const box = $(`<div class="chips ${cls}"></div>`);
+  opts.forEach(o => {
+    const multi = Array.isArray(val);
+    const on = multi ? val.includes(o) : val === o;
+    const b = $(`<button type="button" class="chip ${multi ? "sq" : ""} ${on ? "on" : ""}">${esc(o)}</button>`);
+    b.onclick = () => onPick(o);
+    box.appendChild(b);
+  });
+  return box;
+}
+function pick(key, o, multi) {
+  if (multi) { const a = st.ans[key] || []; st.ans[key] = a.includes(o) ? a.filter(x => x !== o) : a.concat([o]); }
+  else st.ans[key] = st.ans[key] === o ? undefined : o;
+  save(); render();
+}
+function mcCard(items) {
+  const frag = document.createDocumentFragment();
+  items.forEach(([k, q, opts, multi]) => {
+    const c = $(`<div class="card" data-k="${k}"><p class="q">${esc(q)}</p></div>`);
+    c.appendChild(chips(opts, multi ? (st.ans[k] || []) : st.ans[k], o => pick(k, o, multi)));
+    frag.appendChild(c);
+  });
+  return frag;
+}
+
+function stepStart() {
+  app.innerHTML = "";
+  app.appendChild($(`<div><h1>پیگیری امتحان‌ها 📞</h1><p class="sub">به جای تماس تلفنی، چند سؤال کوتاه؛ حدود ۵ دقیقه. با جواب‌هایت برنامهٔ سه امتحان بعدی‌ات را می‌سازیم.</p></div>`));
+  if (st.code) app.appendChild($(`<div class="hello">این لینک مخصوص خودت است 🙂 جواب‌ها روی همین گوشی نگه داشته می‌شود؛ اگر وسط کار بستی، دوباره با همین لینک ادامه بده.</div>`));
+  const c = $(`<div class="card" data-k="name"><p class="q">اسم و فامیلت</p></div>`);
+  const inp = $(`<input type="text" autocomplete="name" placeholder="مثلاً: سارا رضایی">`);
+  inp.value = st.name; inp.oninput = () => { st.name = inp.value; save(); };
+  c.appendChild(inp); app.appendChild(c);
+  const t = $(`<div class="card" data-k="track"><p class="q">رشته‌ات</p><div class="big"></div></div>`);
+  [["R", "یازدهم ریاضی 📐"], ["T", "یازدهم تجربی 🧬"]].forEach(([v, l]) => {
+    const b = $(`<button type="button" class="${st.track === v ? "on" : ""}">${l}</button>`);
+    b.onclick = () => { st.track = v; setTrack(); save(); render(); };
+    t.querySelector(".big").appendChild(b);
+  });
+  app.appendChild(t);
+}
+function stepWeek() {
+  app.innerHTML = "";
+  app.appendChild($(`<div><h2>🗓️ این هفته چطور گذشت؟</h2><p class="sub">صادقانه جواب بده؛ قرار است برنامه با واقعیت تو جور شود، نه برعکس.</p></div>`));
+  app.appendChild(mcCard(C.week));
+}
+function stepExams() {
+  app.innerHTML = "";
+  app.appendChild($(`<div><h2>📚 سه امتحان بعدی</h2><p class="sub">برای هر امتحان: آمادگی‌ات از ۱ تا ۵ (${esc(C.readyHint)})، اینکه چقدر از بودجه را یک بار خوانده‌ای، و مبحث‌هایی که هنوز می‌لنگد.</p></div>`));
+  (C.exams[st.track] || []).forEach(([day, k]) => {
+    const sj = C.topics[k]; const v = st.ex[k] || (st.ex[k] = {r: undefined, p: undefined, w: []});
+    const c = $(`<div class="card" data-k="e-${k}"><div class="exam"><span class="subj">${esc(sj.label)}</span><span class="d">${esc(day)}</span></div><div class="lbl">آمادگی</div></div>`);
+    c.appendChild(chips(C.ready, v.r, o => { v.r = v.r === o ? undefined : o; save(); render(); }, "num"));
+    c.appendChild($(`<div class="lbl">چقدر از بودجهٔ امتحان را یک بار خوانده‌ای؟</div>`));
+    c.appendChild(chips(C.read, v.p, o => { v.p = v.p === o ? undefined : o; save(); render(); }));
+    c.appendChild($(`<div class="lbl">مبحث‌هایی که هنوز می‌لنگد (اختیاری)</div>`));
+    const w = $(`<div></div>`);
+    const toggle = (id) => { v.w = v.w.includes(id) ? v.w.filter(x => x !== id) : v.w.concat([id]); save(); render(); };
+    const plain = $(`<div class="chips" style="margin-bottom:6px"></div>`);
+    sj.entries.forEach(([title, items]) => {
+      if (!items.length) {
+        const b = $(`<button type="button" class="chip sq ${v.w.includes(title) ? "on" : ""}">${esc(title)}</button>`);
+        b.onclick = () => toggle(title); plain.appendChild(b); return;
+      }
+      const g = $(`<div class="ent"><div class="et">${esc(title)}</div><div class="chips"></div></div>`);
+      items.forEach(it => {
+        const id = title + " › " + it;
+        const b = $(`<button type="button" class="chip sq ${v.w.includes(id) ? "on" : ""}">${esc(it)}</button>`);
+        b.onclick = () => toggle(id); g.querySelector(".chips").appendChild(b);
+      });
+      w.appendChild(g);
+    });
+    if (plain.childNodes.length) w.appendChild(plain);
+    c.appendChild(w);
+    if (k === "shimi") C.gaj.forEach(([gk, q, opts]) => {
+      c.appendChild($(`<div class="lbl" data-k="${gk}">${esc(q)}</div>`));
+      c.appendChild(chips(opts, st.ans[gk], o => pick(gk, o, false)));
+    });
+    app.appendChild(c);
+  });
+}
+function stepTime() {
+  app.innerHTML = "";
+  app.appendChild($(`<div><h2>⏱️ وقت و حال</h2><p class="sub">۲ و ۴ دی تعطیل است؛ روزهای بین امتحان‌ها را هم حساب کن.</p></div>`));
+  app.appendChild(mcCard(C.time));
+  const b = $(`<div class="card"><p class="q">تا ۹ دی کلاس، مهمانی، سفر یا کاری داری که باید در برنامه حساب شود؟ (اختیاری)</p></div>`);
+  const ta = $(`<textarea placeholder="مثلاً: سه‌شنبه‌ها کلاس زبان دارم، ساعت ۵ تا ۷"></textarea>`);
+  ta.value = st.busy; ta.oninput = () => { st.busy = ta.value; save(); };
+  b.appendChild(ta); app.appendChild(b);
+}
+function stepHelp() {
+  app.innerHTML = "";
+  app.appendChild($(`<div><h2>💬 حرف آخر</h2><p class="sub">هر چه اینجا بنویسی فقط مشاورت می‌بیند.</p></div>`));
+  app.appendChild(mcCard(C.help));
+  const n = $(`<div class="card"><p class="q">سؤال یا حرفی برای مشاورت (اختیاری)</p></div>`);
+  const ta = $(`<textarea placeholder="هر چیزی که دوست داری مشاورت بداند…"></textarea>`);
+  ta.value = st.note; ta.oninput = () => { st.note = ta.value; save(); };
+  n.appendChild(ta); app.appendChild(n);
+}
+
+function today() { try { return new Intl.DateTimeFormat("fa-IR-u-ca-persian", {year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit"}).format(new Date()); } catch (e) { return ""; } }
+function summary() {
+  const L = []; const a = st.ans; const sh = C.short;
+  const g = (k) => a[k] === undefined || (Array.isArray(a[k]) && !a[k].length) ? "—" : (Array.isArray(a[k]) ? a[k].join("، ") : a[k]);
+  L.push("📋 فرم پیگیری امتحان‌ها · دی ۱۴۰۵");
+  L.push(`نام: ${st.name.trim() || "—"}`);
+  L.push(`رشته: ${C.trackName[st.track] || "—"}`);
+  L.push(`کد: ${st.code || "—"}`);
+  L.push(`زمان: ${today()}`);
+  L.push("— این هفته");
+  C.week.forEach(([k]) => L.push(`${sh[k]}: ${g(k)}`));
+  L.push("— سه امتحان بعدی (آمادگی از ۵ | خوانده از بودجه | لنگ‌ها)");
+  (C.exams[st.track] || []).forEach(([day, k]) => { const v = st.ex[k] || {}; L.push(`${C.topics[k].label} (${day}): ${v.r || "—"} | ${v.p || "—"} | ${(v.w && v.w.length) ? v.w.join("، ") : "—"}`); });
+  C.gaj.forEach(([k]) => L.push(`${sh[k]}: ${g(k)}`));
+  L.push("— وقت و حال");
+  C.time.forEach(([k]) => L.push(`${sh[k]}: ${g(k)}`));
+  L.push(`${sh.busy}: ${st.busy.trim().replace(/\s*\n\s*/g, " / ") || "—"}`);
+  L.push("— حرف آخر");
+  C.help.forEach(([k]) => L.push(`${sh[k]}: ${g(k)}`));
+  L.push(`${sh.note}: ${st.note.trim().replace(/\s*\n\s*/g, " / ") || "—"}`);
+  L.push("#فرم_پیگیری_دی");
+  return L.join("\n");
+}
+function stepResult() {
+  app.innerHTML = "";
+  app.appendChild($(`<h2>🎉 تمام شد، ممنون!</h2>`));
+  app.appendChild($(`<div class="tip">مشاورت جواب‌هایت را می‌خواند و برنامهٔ سه امتحان بعدی‌ات را برایت می‌فرستد.</div>`));
+  const c = $(`<div class="card"><p class="q">حالا نتیجه را برای مشاورت بفرست</p><p class="hint">${framed ? "دکمهٔ «کپی متن» را بزن و متن را در پیوی مشاورت در تلگرام یا بله بچسبان." : "«ارسال» را بزن و چت مشاورت را انتخاب کن؛ یا «کپی متن» را بزن و در پیوی مشاورت در تلگرام یا بله بچسبان."}</p><div class="chips"></div><div class="ok" id="ok"></div><pre id="txt"></pre></div>`);
+  const text = summary();
+  c.querySelector("#txt").textContent = text;
+  const share = $(`<button type="button" class="chip on">📤 ارسال</button>`);
+  share.onclick = async () => {
+    if (navigator.share) { try { await navigator.share({title: "فرم پیگیری امتحان‌ها", text}); return; } catch (e) { if (e && e.name === "AbortError") return; } }
+    copy(text);
+  };
+  const cp = $(`<button type="button" class="chip">📋 کپی متن</button>`);
+  cp.onclick = () => copy(text);
+  (framed ? [cp] : [share, cp]).forEach(b => c.querySelector(".chips").appendChild(b));
+  if (framed) cp.classList.add("on");
+  app.appendChild(c);
+  app.appendChild($(`<p class="foot">${esc(C.sign)}</p>`));
+}
+function ok(m) { const o = document.getElementById("ok"); if (o) o.textContent = m; }
+function copy(text) {
+  const done = () => ok("کپی شد ✅ حالا در پیوی مشاورت بچسبان.");
+  if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(text).then(done, fallback); } else fallback();
+  function fallback() {
+    const ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+    let okk = false; try { okk = document.execCommand("copy"); } catch (e) {}
+    ta.remove(); okk ? done() : ok("کپی خودکار نشد؛ متن پایین را نگه دار و دستی کپی کن.");
+  }
+}
+
+function missing() {
+  document.querySelectorAll(".miss").forEach(el => el.classList.remove("miss"));
+  if (st.step === 0) return !st.name.trim() ? "اول اسمت را بنویس 🙂" : (!st.track ? "رشته‌ات را انتخاب کن" : "");
+  let keys = [];
+  if (st.step === 1) keys = C.week.filter(([k, , , multi]) => !multi && !st.ans[k]).map(([k]) => k);
+  if (st.step === 2) keys = (C.exams[st.track] || []).filter(([, k]) => !(st.ex[k] && st.ex[k].r && st.ex[k].p)).map(([, k]) => "e-" + k);
+  if (st.step === 3) keys = C.time.filter(([k]) => !st.ans[k]).map(([k]) => k);
+  keys.forEach(k => { const el = document.querySelector(`[data-k="${k}"]`); if (el) el.classList.add("miss"); });
+  if (keys.length) { const el = document.querySelector(`[data-k="${keys[0]}"]`); if (el) el.scrollIntoView({behavior: "smooth", block: "center"}); return `${fa(keys.length)} سؤال هنوز جواب ندارد`; }
+  return "";
+}
+let warned = false;
+function render() {
+  setTrack();
+  const y = window.scrollY;
+  [stepStart, stepWeek, stepExams, stepTime, stepHelp, stepResult][st.step]();
+  document.getElementById("bar").style.width = (st.step / 5 * 100) + "%";
+  document.getElementById("steps").innerHTML = STEP_NAMES.map((n, i) => i === st.step ? `<b>${n}</b>` : n).join("<span>·</span>");
+  document.getElementById("back").style.visibility = st.step === 0 ? "hidden" : "visible";
+  const nx = document.getElementById("next");
+  nx.textContent = st.step === 4 ? "دیدن نتیجه 🎉" : (st.step === 5 ? "شروع دوباره" : "بعدی");
+  nx.classList.toggle("sec", st.step === 5); nx.classList.toggle("pri", st.step !== 5);
+  window.scrollTo(0, y);
+}
+document.getElementById("next").onclick = () => {
+  if (st.step === 5) { if (confirmReset()) { const code = st.code, tr = st.track; st = blank(); st.code = code; st.track = tr; save(); render(); window.scrollTo(0, 0); } return; }
+  const m = missing();
+  if (m && (st.step === 0 || !warned)) { warned = st.step !== 0; flash(m + (st.step ? " · اگر نمی‌خواهی جواب بدهی، دوباره «بعدی» را بزن" : "")); return; }
+  warned = false; st.step++; save(); render(); window.scrollTo(0, 0);
+};
+document.getElementById("back").onclick = () => { if (st.step > 0) { st.step--; warned = false; save(); render(); window.scrollTo(0, 0); } };
+function confirmReset() { const b = document.getElementById("next"); if (b.dataset.sure) { delete b.dataset.sure; return true; } b.dataset.sure = "1"; b.textContent = "مطمئنی؟ جواب‌ها پاک می‌شود"; return false; }
+function flash(m) { let w = document.getElementById("warn"); if (!w) { w = $(`<div class="warn" id="warn"></div>`); app.appendChild(w); } w.textContent = m; if (st.step === 0) w.scrollIntoView({block: "center"}); }
+window.addEventListener("hashchange", () => location.reload());
+render();
+
+</script>
+</body>
+</html>
