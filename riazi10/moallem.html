@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>کندوی ریاضی، صفحهٔ معلم</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffb81c">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="app.css">
+<style>
+#app{max-width:860px;padding-bottom:40px}.top{margin:0;padding-inline:max(20px,calc(50vw - 410px))}
+.tb{overflow-x:auto;margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:640px}
+th,td{text-align:right;padding:9px 8px;border-bottom:1.5px solid var(--line);vertical-align:top;line-height:1.75}
+th{color:var(--mute);font-weight:600;white-space:nowrap}
+.lk{direction:ltr;text-align:left;font:13px/1.6 ui-monospace,Consolas,monospace;word-break:break-all}
+.two{display:grid;gap:14px}@media(min-width:760px){.two{grid-template-columns:1fr 1fr}.two .card{margin-top:0}}
+</style>
+</head>
+<body>
+<div id="hd"></div>
+<main id="app"></main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="core.js"></script>
+<script>
+'use strict';
+const base=location.origin+location.pathname.replace(/[^/]*$/,'');
+let tt;const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2400)};
+const copy=async t=>{try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove()}toast('کپی شد.')};
+const get=k=>{try{return localStorage.getItem(k)||''}catch(e){return''}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const T={'آ':'a','ا':'a','ب':'b','پ':'p','ت':'t','ث':'s','ج':'j','چ':'ch','ح':'h','خ':'kh','د':'d','ذ':'z','ر':'r','ز':'z','ژ':'zh','س':'s','ش':'sh','ص':'s','ض':'z','ط':'t','ظ':'z','ع':'a','غ':'gh','ف':'f','ق':'gh','ک':'k','گ':'g','ل':'l','م':'m','ن':'n','و':'v','ه':'h','ی':'i','ئ':'y'};
+const slug=n=>{const s=[...n.replace(/\u200c/g,'').split(' ')[0]].map(c=>T[c]||(/[a-z0-9]/i.test(c)?c.toLowerCase():'')).join('');return(s||'s')+'-'+fnv(n).slice(0,3)};
+const msg=(n,u)=>'سلام '+n.split(' ')[0]+' جان 🌱\nاین کندوی ریاضی توئه، با اسم خودت:\n'+u+'\nهر سؤالی از مجموعهٔ تمرین حل کردی اونجا علامت بزن، و هرجا اشکال داشتی بنویس تا سر کلاس روش وقت بذاریم.';
+$('#hd').innerHTML='<header class="top"><span class="small">فقط برای آقای خلیلی</span><h1 class="disp">صفحهٔ معلم</h1><svg class="drip" viewBox="0 0 480 54" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H480V14C462 14 462 34 446 34S430 12 412 12 392 50 372 50 352 14 330 14 312 26 296 26 280 10 256 10 232 40 212 40 194 12 170 12 150 22 134 22 116 10 96 10 80 46 58 46 40 14 22 14 10 24 0 24Z"/></svg></header><div class="under"></div>';
+$('#app').innerHTML='<div class="two"><section class="card"><h2 class="disp">خواندن گزارش‌ها</h2><p class="sub">پیام گزارش یک یا چند دانش‌آموز را کامل (با «کد گزارش») اینجا بچسبانید.</p><textarea class="field" id="in" style="min-height:150px" aria-label="متن گزارش‌ها"></textarea><div class="rowb"><button class="btn" id="rd">خواندن</button><button class="btn ghost" id="cl">پاک کردن</button></div></section>'+
+'<section class="card"><h2 class="disp">ساختن لینک شخصی</h2><p class="sub">هر نام در یک خط. نام‌ها فقط در مرورگر خودتان می‌مانند و جایی منتشر نمی‌شوند.</p><textarea class="field" id="nm" style="min-height:150px" placeholder="هلما رضایی" aria-label="نام دانش‌آموزان"></textarea><div class="rowb"><button class="btn" id="mk">ساختن لینک‌ها</button></div></section></div><div id="out"></div><div id="lks"></div>';
+$('#nm').value=get('m10_t_names');
+let R=[];
+const det=o=>[o.q.map(q=>L[q[0]].t+' '+fa(q[1]+q[2]+q[3])+' سؤال').join('؛ '),o.t.length?'مطالعه: '+o.t.filter(i=>!o.q.some(q=>q[0]===i)).map(i=>L[i].t).join('، '):'',(o.a||[]).map(i=>ACT[i]).join('، '),(o.e||[]).map(e=>'امتحان '+fa(e[0]+1)+': '+num(e[1])).join('، ')].filter(x=>x&&x!=='مطالعه: ').join('؛ ');
+const hard=o=>[(o.h||[]).map(i=>L[i].t).join('، '),o.x,(o.i||[]).map(i=>i[0]<0?'سؤال آزاد':L[i[0]].t+(i[1]?' سؤال '+fa(i[1]):'')).join('، ')].filter(Boolean).join('؛ ');
+$('#rd').onclick=()=>{const m=$('#in').value.replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g,'').match(/MR1\.[A-Za-z0-9_-]+\.[a-z0-9]+/g)||[];const M={};let bad=0;m.forEach(c=>{const o=unpack('MR1',c);if(o&&Array.isArray(o.q)&&o.q.every(q=>L[q[0]]))M[o.k+o.d]=o;else bad++});R=Object.values(M).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:a.n.localeCompare(b.n,'fa'));
+ if(!R.length){$('#out').innerHTML='';toast('کد گزارش سالمی پیدا نشد؛ پیام را کامل کپی کنید.');return}
+ const cnt={};R.forEach(o=>{new Set([...(o.h||[]),...(o.i||[]).map(i=>i[0]).filter(i=>i>=0),...o.q.filter(q=>q[2]+q[3]>0).map(q=>q[0])]).forEach(i=>{(cnt[i]=cnt[i]||new Set()).add(o.n)})});
+ const top3=Object.entries(cnt).sort((a,b)=>b[1].size-a[1].size).slice(0,5);
+ $('#out').innerHTML=(top3.length?'<section class="card"><h2 class="disp">سر کلاس روی این‌ها وقت بگذارید</h2>'+top3.map(x=>'<div class="hist"><b>'+L[x[0]].t+'</b><span class="sub">'+[...x[1]].map(esc).join('، ')+'</span></div>').join('')+'</section>':'')+
+ '<section class="card"><h2 class="disp">'+fa(R.length)+' گزارش</h2><div class="tb"><table><thead><tr><th>نام</th><th>روز</th><th>زمان</th><th>کارها</th><th>اشکال‌ها</th><th>کل</th></tr></thead><tbody>'+R.map(o=>'<tr><td><b>'+esc(o.n)+'</b></td><td>'+jd(o.d)+'</td><td>'+hm(o.m)+'</td><td>'+esc(det(o))+'</td><td>'+esc(hard(o))+'</td><td>'+fa(o.T)+'</td></tr>').join('')+'</tbody></table></div><div class="rowb"><button class="btn ghost" id="cx">کپی برای اکسل</button></div>'+(bad?'<p class="sub" style="margin-top:8px">'+fa(bad)+' کد ناقص بود و خوانده نشد.</p>':'')+'</section>';
+ $('#cx').onclick=()=>copy(R.map(o=>{const p=new Intl.DateTimeFormat('en-US-u-ca-persian',{year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(fromK(o.d)),g=t=>p.find(x=>x.type===t).value;return[o.n,g('year')+'/'+g('month')+'/'+g('day'),jd(o.d).split(' ')[0],o.m,'ریاضی',det(o)+(hard(o)?'؛ اشکال: '+hard(o):''),o.m||o.q.length?'بله':'خیر','تلگرام'].map(x=>String(x).replace(/[\t\n]/g,' ')).join('\t')}).join('\n'))};
+$('#cl').onclick=()=>{$('#in').value='';$('#out').innerHTML=''};
+$('#mk').onclick=()=>{const n=[...new Set($('#nm').value.split('\n').map(x=>x.replace(/[<>]/g,'').trim().slice(0,40)).filter(Boolean))];put('m10_t_names',n.join('\n'));$('#lks').innerHTML=n.length?'<section class="card"><h2 class="disp">لینک‌ها</h2>'+n.map((x,i)=>{const u=mkLink(base,slug(x),x);return'<div class="hist" style="align-items:center"><div style="flex:1"><b>'+esc(x)+'</b><div class="lk">'+esc(u)+'</div></div><button class="btn ghost sm" data-u="'+esc(u)+'" data-n="'+esc(x)+'">کپی پیام</button></div>'}).join('')+'</section>':''};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(b)copy(msg(b.dataset.n,b.dataset.u))});
+</script>
+</body>
+</html>
