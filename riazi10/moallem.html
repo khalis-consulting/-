@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#ffb81c">
 <link rel="icon" href="icon-192.png">
-<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="app.css?v=2">
 <style>
 #app{max-width:860px;padding-bottom:40px}.top{margin:0;padding-inline:max(20px,calc(50vw - 410px))}
 .tb{overflow-x:auto;margin-top:12px}
@@ -22,7 +22,8 @@ th{color:var(--mute);font-weight:600;white-space:nowrap}
 <div id="hd"></div>
 <main id="app"></main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="core.js"></script>
+<script src="core.js?v=2"></script>
+<script src="qr.js?v=2"></script>
 <script>
 'use strict';
 const base=location.origin+location.pathname.replace(/[^/]*$/,'');
@@ -34,7 +35,7 @@ const slug=n=>{const s=[...n.replace(/\u200c/g,'').split(' ')[0]].map(c=>T[c]||(
 const msg=(n,u)=>'سلام '+n.split(' ')[0]+' جان 🌱\nاین کندوی ریاضی توئه، با اسم خودت:\n'+u+'\nهر سؤالی از مجموعهٔ تمرین حل کردی اونجا علامت بزن، و هرجا اشکال داشتی بنویس تا سر کلاس روش وقت بذاریم.';
 $('#hd').innerHTML='<header class="top"><span class="small">فقط برای آقای خلیلی</span><h1 class="disp">صفحهٔ معلم</h1><svg class="drip" viewBox="0 0 480 54" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H480V14C462 14 462 34 446 34S430 12 412 12 392 50 372 50 352 14 330 14 312 26 296 26 280 10 256 10 232 40 212 40 194 12 170 12 150 22 134 22 116 10 96 10 80 46 58 46 40 14 22 14 10 24 0 24Z"/></svg></header><div class="under"></div>';
 $('#app').innerHTML='<div class="two"><section class="card"><h2 class="disp">خواندن گزارش‌ها</h2><p class="sub">پیام گزارش یک یا چند دانش‌آموز را کامل (با «کد گزارش») اینجا بچسبانید.</p><textarea class="field" id="in" style="min-height:150px" aria-label="متن گزارش‌ها"></textarea><div class="rowb"><button class="btn" id="rd">خواندن</button><button class="btn ghost" id="cl">پاک کردن</button></div></section>'+
-'<section class="card"><h2 class="disp">ساختن لینک شخصی</h2><p class="sub">هر نام در یک خط. نام‌ها فقط در مرورگر خودتان می‌مانند و جایی منتشر نمی‌شوند.</p><textarea class="field" id="nm" style="min-height:150px" placeholder="هلما رضایی" aria-label="نام دانش‌آموزان"></textarea><div class="rowb"><button class="btn" id="mk">ساختن لینک‌ها</button></div></section></div><div id="out"></div><div id="lks"></div>';
+'<section class="card"><h2 class="disp">ساختن لینک شخصی</h2><p class="sub">هر نام در یک خط. نام‌ها فقط در مرورگر خودتان می‌مانند و جایی منتشر نمی‌شوند.</p><textarea class="field" id="nm" style="min-height:150px" placeholder="نام و نام خانوادگی" aria-label="نام دانش‌آموزان"></textarea><div class="rowb"><button class="btn" id="mk">ساختن لینک‌ها</button></div></section></div><div id="out"></div><div id="qs"></div><div id="lks"></div>';
 $('#nm').value=get('m10_t_names');
 let R=[];
 const det=o=>[o.q.map(q=>L[q[0]].t+' '+fa(q[1]+q[2]+q[3])+' سؤال').join('؛ '),o.t.length?'مطالعه: '+o.t.filter(i=>!o.q.some(q=>q[0]===i)).map(i=>L[i].t).join('، '):'',(o.a||[]).map(i=>ACT[i]).join('، '),(o.e||[]).map(e=>'امتحان '+fa(e[0]+1)+': '+num(e[1])).join('، ')].filter(x=>x&&x!=='مطالعه: ').join('؛ ');
@@ -45,8 +46,11 @@ $('#rd').onclick=()=>{const m=$('#in').value.replace(/[\u200e\u200f\u202a-\u202e
  const top3=Object.entries(cnt).sort((a,b)=>b[1].size-a[1].size).slice(0,5);
  $('#out').innerHTML=(top3.length?'<section class="card"><h2 class="disp">سر کلاس روی این‌ها وقت بگذارید</h2>'+top3.map(x=>'<div class="hist"><b>'+L[x[0]].t+'</b><span class="sub">'+[...x[1]].map(esc).join('، ')+'</span></div>').join('')+'</section>':'')+
  '<section class="card"><h2 class="disp">'+fa(R.length)+' گزارش</h2><div class="tb"><table><thead><tr><th>نام</th><th>روز</th><th>زمان</th><th>کارها</th><th>اشکال‌ها</th><th>کل</th></tr></thead><tbody>'+R.map(o=>'<tr><td><b>'+esc(o.n)+'</b></td><td>'+jd(o.d)+'</td><td>'+hm(o.m)+'</td><td>'+esc(det(o))+'</td><td>'+esc(hard(o))+'</td><td>'+fa(o.T)+'</td></tr>').join('')+'</tbody></table></div><div class="rowb"><button class="btn ghost" id="cx">کپی برای اکسل</button></div>'+(bad?'<p class="sub" style="margin-top:8px">'+fa(bad)+' کد ناقص بود و خوانده نشد.</p>':'')+'</section>';
- $('#cx').onclick=()=>copy(R.map(o=>{const p=new Intl.DateTimeFormat('en-US-u-ca-persian',{year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(fromK(o.d)),g=t=>p.find(x=>x.type===t).value;return[o.n,g('year')+'/'+g('month')+'/'+g('day'),jd(o.d).split(' ')[0],o.m,'ریاضی',det(o)+(hard(o)?'؛ اشکال: '+hard(o):''),o.m||o.q.length?'بله':'خیر','تلگرام'].map(x=>String(x).replace(/[\t\n]/g,' ')).join('\t')}).join('\n'))};
-$('#cl').onclick=()=>{$('#in').value='';$('#out').innerHTML=''};
+ showQ();$('#cx').onclick=()=>copy(R.map(o=>{const p=new Intl.DateTimeFormat('en-US-u-ca-persian',{year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(fromK(o.d)),g=t=>p.find(x=>x.type===t).value;return[o.n,g('year')+'/'+g('month')+'/'+g('day'),jd(o.d).split(' ')[0],o.m,'ریاضی',det(o)+(hard(o)?'؛ اشکال: '+hard(o):''),o.m||o.q.length?'بله':'خیر','تلگرام'].map(x=>String(x).replace(/[\t\n]/g,' ')).join('\t')}).join('\n'))};
+async function showQ(){const M={};R.forEach(o=>(o.i||[]).forEach(i=>{if(i[0]>=0&&i[1]){const k=i[0]+':'+i[1];(M[k]=M[k]||new Set()).add(o.n)}}));const K=Object.entries(M).sort((a,b)=>b[1].size-a[1].size).slice(0,30);if(!K.length){$('#qs').innerHTML='';return}
+ let h='';for(const[k,n]of K){const[l,q]=k.split(':').map(Number);try{const B=await qLoad('q'+(l+1)),z=B.q[q-1];h+='<section class="card"><div style="display:flex;justify-content:space-between;gap:10px"><b>'+L[l].t+'، سؤال '+fa(q)+'</b><span class="sub">'+[...n].map(esc).join('، ')+'</span></div><div class="paper" style="font-size:18px;margin-top:8px"><div class="qp">'+qT(B,z.l)+'</div>'+(z.f?'<div class="qfw">'+qF(z.f)+'</div>':'')+(z.o&&z.t==='mc'?'<div>'+z.o.map((o,i)=>'<span class="ref">'+fa(i+1)+') '+qT(B,o)+'</span> ').join('')+'</div>':'')+'</div><details><summary>پاسخ</summary><div class="paper key" style="font-size:17px"><div class="qp">'+qT(B,z.a)+'</div></div></details></section>'}catch(e){}}
+ $('#qs').innerHTML='<h2 class="disp" style="font-size:26px;margin:22px 4px 0">سؤال‌هایی که اشکال داشتند</h2>'+h}
+$('#cl').onclick=()=>{$('#in').value='';$('#out').innerHTML='';$('#qs').innerHTML=''};
 $('#mk').onclick=()=>{const n=[...new Set($('#nm').value.split('\n').map(x=>x.replace(/[<>]/g,'').trim().slice(0,40)).filter(Boolean))];put('m10_t_names',n.join('\n'));$('#lks').innerHTML=n.length?'<section class="card"><h2 class="disp">لینک‌ها</h2>'+n.map((x,i)=>{const u=mkLink(base,slug(x),x);return'<div class="hist" style="align-items:center"><div style="flex:1"><b>'+esc(x)+'</b><div class="lk">'+esc(u)+'</div></div><button class="btn ghost sm" data-u="'+esc(u)+'" data-n="'+esc(x)+'">کپی پیام</button></div>'}).join('')+'</section>':''};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(b)copy(msg(b.dataset.n,b.dataset.u))});
 </script>
